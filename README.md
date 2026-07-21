@@ -1,223 +1,172 @@
-AI4I Predictive Maintenance
+<div align="center">
 
-An end-to-end machine-learning proof of concept for predicting industrial equipment failure and presenting the results through an interactive web application.
+# ⚙️ AI4I Predictive Maintenance
 
-Live Demo
+### Machine-learning failure-risk prediction for industrial equipment
 
-Try the deployed application:
+An end-to-end proof of concept that turns equipment operating data into a clear failure probability, risk level, and maintenance recommendation.
 
-Open the Predictive Maintenance Web App
+[![Live Demo](https://img.shields.io/badge/Launch_Live_Demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://ai4i-predictive-maintenance-jf4vhlxa5dxpcbdsyetbzt.streamlit.app)
+[![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Deployed-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
 
-Project Overview
+</div>
 
-This project uses the AI4I 2020 Predictive Maintenance Dataset and a Random Forest classifier to estimate equipment failure probability from operating conditions.
+---
 
-The model receives product type, air temperature, process temperature, rotational speed, torque, and tool wear as input. It produces:
+## 📌 Project at a Glance
 
-Predicted failure probability
+| Item | Details |
+|:---|:---|
+| **Objective** | Estimate industrial equipment failure risk from operating conditions |
+| **Dataset** | AI4I 2020 Predictive Maintenance Dataset — 10,000 simulated records |
+| **Model** | Random Forest Classifier with balanced class weights |
+| **Interface** | Interactive Streamlit web application and command-line tool |
+| **Deployment** | Streamlit Community Cloud |
+| **Status** | Working proof of concept — not yet validated on real industrial equipment |
 
-Predicted failure class
+## 🚀 Live Application
 
-Human-readable maintenance risk assessment
+The deployed application allows users to enter equipment operating conditions and immediately receive:
 
-The complete workflow includes data inspection, preprocessing, model training, evaluation, model saving, command-line prediction, and deployment through a Streamlit web application.
+- **Failure probability**
+- **Predicted failure class**
+- **Risk level**
+- **Maintenance recommendation**
 
-This project is intended for demonstration and learning purposes. It has not been validated for deployment on real industrial equipment.
+<div align="center">
 
-Key Features
+### [Open the Predictive Maintenance Web App →](https://ai4i-predictive-maintenance-jf4vhlxa5dxpcbdsyetbzt.streamlit.app)
 
-Inspects the dataset structure, missing values, and class distribution.
+</div>
 
-Prevents data leakage by excluding identification and failure-indicator columns.
+## 🔍 How It Works
 
-Preprocesses categorical and numerical features.
+```mermaid
+flowchart LR
+    A[Equipment inputs] --> B[Data preprocessing]
+    B --> C[Random Forest model]
+    C --> D[Failure probability]
+    D --> E[Risk guidance]
+```
 
-Trains a Random Forest classifier using balanced class weights.
+The model uses six operating inputs:
 
-Evaluates the model on an unseen test set and through 5-fold cross-validation.
+| Input | Description |
+|:---|:---|
+| **Product type** | Equipment quality category: L, M, or H |
+| **Air temperature** | Ambient air temperature in kelvin |
+| **Process temperature** | Process temperature in kelvin |
+| **Rotational speed** | Equipment rotational speed in rpm |
+| **Torque** | Applied torque in Nm |
+| **Tool wear** | Accumulated tool wear in minutes |
 
-Reports precision, recall, F1-score, ROC-AUC, and average precision.
+Identification columns and individual failure-indicator columns are excluded to prevent data leakage and unrealistic model performance.
 
-Analyzes feature importance.
+## ✨ Key Features
 
-Saves the trained machine-learning pipeline for future predictions.
+- Complete workflow from dataset inspection to cloud deployment
+- Data-quality checks for structure, missing values, and class distribution
+- Separate preprocessing for categorical and numerical features
+- Leakage prevention before model training
+- Random Forest classification with balanced class weights
+- Evaluation on an unseen test set and through 5-fold cross-validation
+- Feature-importance analysis
+- Exported prediction pipeline using Joblib
+- Interactive Streamlit web application
+- Command-line prediction tool
 
-Provides an interactive command-line prediction tool.
+## 📊 Model Performance
 
-Provides a publicly deployed Streamlit web application.
+The model was evaluated on an unseen test set containing **2,000 records**.
 
-Dataset
+| Metric | Result |
+|:---|---:|
+| **Accuracy** | **97.9%** |
+| **Precision** | **69.2%** |
+| **Recall** | **66.2%** |
+| **F1-score** | **67.7%** |
+| **ROC-AUC** | **97.0%** |
+| **Average Precision** | **75.6%** |
 
-The project uses the AI4I 2020 Predictive Maintenance Dataset from the UCI Machine Learning Repository.
+> **Important:** Accuracy is high because failures are rare in the dataset. Recall, F1-score, ROC-AUC, and average precision provide a more informative view of model performance. Five-fold cross-validation was also used to reduce dependence on a single train-test split.
 
-The dataset contains 10,000 simulated industrial records and includes operating variables such as temperature, rotational speed, torque, tool wear, and machine-failure status.
+## 🧰 Technology Stack
 
-Model Inputs
+| Area | Technologies |
+|:---|:---|
+| **Programming and data** | Python, Pandas, NumPy |
+| **Machine learning** | scikit-learn, Random Forest |
+| **Model persistence** | Joblib |
+| **Application** | Streamlit |
+| **Version control** | Git, GitHub |
+| **Cloud deployment** | Streamlit Community Cloud |
 
-The model uses the following input features:
+## 📁 Dataset
 
-Product type
+This project uses the [AI4I 2020 Predictive Maintenance Dataset](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset) from the UCI Machine Learning Repository.
 
-Air temperature
+The dataset contains **10,000 simulated industrial records** describing product type, temperature, rotational speed, torque, tool wear, and machine-failure status.
 
-Process temperature
+## 💻 Run Locally
 
-Rotational speed
+### 1. Create a virtual environment
 
-Torque
-
-Tool wear
-
-Failure-indicator and identification columns are excluded to prevent data leakage and unrealistic model performance.
-
-Machine-Learning Workflow
-
-Dataset inspection and exploratory analysis
-
-Feature selection and leakage prevention
-
-Categorical and numerical data preprocessing
-
-Train-test split
-
-Random Forest model training
-
-Test-set and cross-validation evaluation
-
-Feature-importance analysis
-
-Trained pipeline export using Joblib
-
-CLI and Streamlit application development
-
-Deployment on Streamlit Community Cloud
-
-Model Performance
-
-The model was evaluated on an unseen test set containing 2,000 records.
-
-Metric
-
-Result
-
-Accuracy
-
-97.9%
-
-Precision
-
-69.2%
-
-Recall
-
-66.2%
-
-F1-score
-
-67.7%
-
-ROC-AUC
-
-97.0%
-
-Average Precision
-
-75.6%
-
-Five-fold cross-validation was also performed to verify that the results were not caused by a single favorable train-test split.
-
-Technologies Used
-
-Python
-
-Pandas
-
-NumPy
-
-scikit-learn
-
-Joblib
-
-Streamlit
-
-Git and GitHub
-
-Streamlit Community Cloud
-
-Installation
-
-Create a Python virtual environment:
-
+```bash
 python -m venv .venv
+```
 
-Activate it on Windows PowerShell:
+### 2. Activate it in Windows PowerShell
 
+```powershell
 .\.venv\Scripts\Activate.ps1
+```
 
-Install the required libraries:
+### 3. Install the required packages
 
+```bash
 pip install -r requirements.txt
+```
 
-Run the Streamlit Web Application
+### 4. Start the Streamlit application
 
-From the main project directory, run:
-
+```bash
 python -m streamlit run app.py
+```
 
-The application opens in the browser and allows users to enter equipment operating conditions and receive a failure-risk prediction.
+### 5. Optional: run the command-line predictor
 
-Run the Command-Line Prediction Tool
-
-From the main project directory, run:
-
+```powershell
 python .\src\predict_cli.py
-
-The program asks the user to enter:
-
-Product type
-
-Air temperature
-
-Process temperature
-
-Rotational speed
-
-Torque
-
-Tool wear
-
-It then calculates the predicted failure probability and displays a maintenance-risk message.
+```
 
 Example output:
 
+```text
 Predicted failure probability: 88.00%
 Predicted class: 1
 Risk assessment: HIGH FAILURE RISK - Maintenance inspection recommended.
+```
 
-Limitations
+## ⚠️ Limitations
 
-The dataset contains simulated rather than real industrial measurements.
+- The dataset contains simulated rather than real industrial measurements.
+- Approximately one-third of the failures in the test set were not detected.
+- The current model has not been validated for safety-critical decisions.
+- Real deployment would require equipment-specific sensor data, additional validation, continuous monitoring, and periodic retraining.
 
-The model is a proof of concept and is not ready for direct industrial deployment.
+## 🛠️ Future Improvements
 
-Approximately one-third of the failures in the test set were not detected.
+- Optimize the decision threshold to improve failure detection
+- Compare Random Forest with additional machine-learning models
+- Connect the application to real sensor data
+- Add automatic notifications and maintenance alerts
+- Implement model monitoring and scheduled retraining
+- Validate the system using real industrial equipment data
 
-Real-world implementation would require equipment-specific sensor data, additional validation, continuous monitoring, and periodic model retraining.
+---
 
-Future Improvements
+## Disclaimer
 
-Optimize the decision threshold to improve failure detection.
+This project was developed for educational and demonstration purposes. It is a **proof of concept**, and its predictions should not be used as the sole basis for real maintenance or safety decisions.
 
-Compare the Random Forest model with other machine-learning algorithms.
-
-Connect the prediction system to real sensor data.
-
-Add automatic notifications and maintenance alerts.
-
-Implement model monitoring and scheduled retraining.
-
-Validate the model using real industrial equipment data.
-
-Disclaimer
-
-This project was developed for educational and demonstration purposes. Its predictions should not be used as the sole basis for real maintenance or safety decisions.
